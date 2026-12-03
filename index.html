@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة علاج طبيعي وتأهيل — دمنهور | احجز أونلاين</title>
+<meta name="description" content="عيادة علاج طبيعي وتأهيل في دمنهور، محافظة البحيرة. احجز كشفك أونلاين في أقل من دقيقة — الكشف 200 جنيه.">
+<meta property="og:title" content="عيادة علاج طبيعي وتأهيل — دمنهور">
+<meta property="og:description" content="احجز كشفك أونلاين في أقل من دقيقة. الكشف 200 جنيه.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10201d; --muted:#5b6f6b; --line:#dfe9e6;
+    --brand:#0e7c66; --brand-dark:#0a5e4d; --brand-soft:#e6f4f0;
+    --bg:#f2f7f5; --card:#ffffff; --accent:#f0a12e; --danger:#c0392b;
+    --radius:18px; --shadow:0 8px 24px rgba(16,32,29,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Cairo','Segoe UI','Noto Sans Arabic',Tahoma,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .logo{
+    width:44px;height:44px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand),#13a98b);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:20px;
+  }
+  .brand-name{font-weight:900;font-size:17px;line-height:1.25}
+  .brand-sub{font-size:12px;color:var(--muted)}
+  .topbar .spacer{flex:1}
+  .top-cta{
+    background:var(--brand);color:#fff;border:0;border-radius:12px;
+    padding:10px 16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;
+  }
+  /* ---------- hero ---------- */
+  .hero{padding:26px 0 8px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);
+    color:var(--brand-dark);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;
+  }
+  h1{font-size:30px;line-height:1.35;margin:14px 0 8px;font-weight:900}
+  h1 span{color:var(--brand)}
+  .lede{color:var(--muted);font-size:16px;margin:0 0 18px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    border:0;border-radius:14px;padding:14px 22px;font-family:inherit;
+    font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;
+    align-items:center;gap:8px;text-decoration:none;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(14,124,102,.25)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--brand-dark);border:1.5px solid var(--line)}
+  /* ---------- trust strip ---------- */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+  .strip div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .strip b{display:block;font-size:17px;font-weight:900;color:var(--brand-dark)}
+  .strip small{color:var(--muted);font-size:12px}
+  /* ---------- sections ---------- */
+  section{margin:28px 0}
+  h2{font-size:20px;font-weight:900;margin:0 0 12px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;box-shadow:var(--shadow)
+  }
+  .card .ico{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+  .card .ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card b{display:block;font-size:15px;margin-top:6px}
+  .card small{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  /* ---------- booking ---------- */
+  .book{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+  .steps{display:flex;gap:6px;margin-bottom:14px}
+  .step{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+  .step i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 4px;background:#eef4f2;color:var(--muted);font-style:normal;line-height:26px;font-weight:900}
+  .step.on i{background:var(--brand);color:#fff}
+  .step.on{color:var(--brand-dark)}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+  .day{
+    flex:0 0 auto;min-width:74px;background:#f7fbfa;border:1.5px solid var(--line);
+    border-radius:14px;padding:8px 6px;text-align:center;cursor:pointer;font-family:inherit;
+  }
+  .day b{display:block;font-size:13px}
+  .day small{font-size:11px;color:var(--muted)}
+  .day.sel{border-color:var(--brand);background:var(--brand-soft)}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .slot{
+    background:#f7fbfa;border:1.5px solid var(--line);border-radius:12px;
+    padding:9px 0;text-align:center;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .slot.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+  .slot.gone{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field input,.field select{
+    width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;
+    font-family:inherit;font-size:15px;background:#fbfdfc;color:var(--ink)
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .err{color:var(--danger);font-size:12.5px;margin-top:6px;display:none}
+  .confirm{display:none;text-align:center;padding:10px 4px}
+  .confirm.show{display:block}
+  .tick{width:64px;height:64px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:6px auto 10px;font-size:30px}
+  .code{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--brand-dark);margin:6px 0}
+  .summary{background:#f7fbfa;border:1px dashed var(--line);border-radius:14px;padding:12px;margin:12px 0;text-align:right;font-size:14px}
+  .summary div{display:flex;justify-content:space-between;padding:4px 0}
+  .summary span:first-child{color:var(--muted)}
+  /* ---------- hours / contact ---------- */
+  .two{display:grid;grid-template-columns:1fr;gap:12px}
+  .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .row:last-child{border-bottom:0}
+  .row b{font-weight:700}
+  /* ---------- chat ---------- */
+  .fab{
+    position:fixed;inset-inline-start:16px;bottom:18px;z-index:40;align-items:center;
+    background:var(--brand);color:#fff;border:0;border-radius:999px;
+    padding:14px 20px;font-family:inherit;font-weight:800;font-size:15px;
+    box-shadow:0 10px 24px rgba(14,124,102,.35);cursor:pointer;display:flex;gap:8px;align-items:center;
+  }
+  .chat{
+    position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:12px;z-index:50;
+    max-width:420px;margin:0 auto;background:#fff;border-radius:20px;
+    box-shadow:0 20px 60px rgba(16,32,29,.28);display:none;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .chat.open{display:block}
+  .chat-head{background:var(--brand);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .chat-head b{font-size:15px}
+  .chat-head small{display:block;font-size:11.5px;opacity:.85}
+  .chat-head button{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}
+  .chat-body{height:320px;overflow-y:auto;padding:12px;background:#f7fbfa;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.6;white-space:pre-line}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-start-start-radius:4px}
+  .msg.me{background:var(--brand);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}
+  .chip{background:var(--brand-soft);color:var(--brand-dark);border:0;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .chat-in{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);background:#fff}
+  .chat-in input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:14px}
+  .chat-in button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer}
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 110px;color:var(--muted);font-size:12.5px;text-align:center}
+  .demo-note{background:#fff8e8;border:1px solid #f3dfb5;color:#7a5a12;border-radius:14px;padding:10px 12px;font-size:12.5px;margin-top:14px;margin-bottom:70px}
+  /* ---------- demo banner ---------- */
+  .trial-banner{
+    background:#fdf3d8;border:1.5px solid var(--accent);border-inline-start:6px solid var(--accent);
+    color:#7a4d05;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.7;
+  }
+  .trial-banner b{display:block;font-size:15.5px;font-weight:900;margin-bottom:3px}
+  .trial-banner span{display:block}
+  .form-note{
+    background:#fff8e8;border:1px dashed #e0b96a;color:#7a5a12;
+    border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.65;margin:0 0 4px;
+  }
+  @media (min-width:640px){
+    h1{font-size:38px}
+    .cards{grid-template-columns:repeat(4,1fr)}
+    .two{grid-template-columns:1fr 1fr}
+    .chat{inset-inline-start:auto;inset-inline-end:16px;width:380px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo">ع</div>
+    <div>
+      <div class="brand-name">عيادة علاج طبيعي وتأهيل</div>
+      <div class="brand-sub">دمنهور — محافظة البحيرة</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="top-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">احجز كشفك</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="pill">● متاح اليوم — كشف 200 جنيه</span>
+    <h1>رجع حركتك الطبيعية<br><span>من غير طوابير ولا انتظار</span></h1>
+    <p class="lede">عيادة علاج طبيعي وتأهيل في دمنهور. احجز ميعادك أونلاين في أقل من دقيقة، ونأكدلك على واتساب.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">احجز ميعاد</button>
+      <a class="btn btn-ghost" href="#services">الخدمات والأسعار</a>
+    </div>
+
+    <div class="strip">
+      <div><b>200 ج</b><small>سعر الكشف</small></div>
+      <div><b>10ص – 9م</b><small>السبت – الخميس</small></div>
+      <div><b>3 دقايق</b><small>وقت الحجز</small></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>بنعالج إيه؟</h2>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 20c0-3 2-4 2-7s-1-4-1-6"/><path d="M18 20c0-3-2-4-2-7s1-4 1-6"/><path d="M8 8h8"/><path d="M9 13h6"/></svg></div><b>إصابات الملاعب</b><small>رباط صليبي، كاحل، عضلات</small></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h8"/><path d="M9 18h6"/></svg></div><b>آلام الظهر والرقبة</b><small>انزلاق غضروفي، ديسك، شد عضلي</small></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M12 9v4"/><path d="M12 16v1"/></svg></div><b>تأهيل بعد العمليات</b><small>كسور، مفاصل، جراحات</small></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 14c0-4 3-7 8-7s8 3 8 7"/><path d="M6 14h4v5H6z"/><path d="M14 14h4v5h-4z"/><path d="M10 16h4"/></svg></div><b>تأهيل حركي</b><small>ضعف العضلات، التوازن</small></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>احجز ميعادك</h2>
+    <div class="trial-banner" role="note">
+      <b>⚠️ نسخة تجريبية للعرض فقط (ديمو) — ببيانات وميعاد وهمية</b>
+      <span>دي صفحة تجريبية للعرض على العيادات، مش حجز حقيقي: مفيش بيانات بتتحفظ ومفيش رسايل بتتبعت. من فضلك متكتبش اسمك أو رقمك الحقيقي، ومتكتبش أي بيانات مريض.</span>
+    </div>
+    <div class="book">
+      <div class="steps">
+        <div class="step on" id="st1"><i>1</i>الميعاد</div>
+        <div class="step" id="st2"><i>2</i>بياناتك</div>
+        <div class="step" id="st3"><i>3</i>التأكيد</div>
+      </div>
+
+      <div id="panel-1">
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" id="toStep2">كمّل بياناتك</button>
+      </div>
+
+      <div id="panel-2" style="display:none">
+        <div class="form-note">نموذج تجريبي: اكتب أي اسم ورقم وهمي للتجربة. <b>متكتبش بيانات حقيقية ولا بيانات مريض.</b></div>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+          <div class="err" id="err-phone">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).</div>
+        </div>
+        <div class="field">
+          <label for="service">نوع الزيارة</label>
+          <select id="service">
+            <option value="كشف">كشف — 200 جنيه</option>
+            <option value="جلسة علاج طبيعي">جلسة علاج طبيعي — 150 جنيه</option>
+            <option value="متابعة">متابعة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">ملاحظة (اختياري)</label>
+          <input id="note" type="text" placeholder="مثال: ألم في الركبة اليمين">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="btn btn-ghost" style="flex:0 0 auto" onclick="goStep(1)">رجوع</button>
+          <button class="btn btn-primary" style="flex:1;justify-content:center" id="submitBooking">تأكيد الحجز</button>
+        </div>
+      </div>
+
+      <div id="panel-3" style="display:none">
+        <div class="confirm show">
+          <div class="tick">✓</div>
+          <b style="font-size:18px">شكل تأكيد الحجز في النسخة الحقيقية</b>
+          <div class="code" id="code">—</div>
+          <div class="summary" id="summary"></div>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 12px"><b style="color:#7a4d05">مفيش حجز اتسجل ومفيش رسالة اتبعتت.</b> دي مجرد معاينة لشكل التأكيد اللي المريض هيشوفه لما يحجز في نسخة العيادة الحقيقية، واللي بيتبعت بعدها تأكيد واتساب تلقائي.</p>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="resetBooking()">حجز ميعاد تاني</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-note">نسخة تجريبية للعرض: الحجز بيتم على الصفحة للتجربة ومش بيتحفظ في قاعدة بيانات. في النسخة النهائية بيتسجل في العيادة وبيتبعت تأكيد واتساب تلقائي.</div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:16px">مواعيد العمل</h2>
+        <div class="row"><span>السبت – الخميس</span><b>10:00 ص – 9:00 م</b></div>
+        <div class="row"><span>الجمعة</span><b>مغلق</b></div>
+        <div class="row"><span>العنوان</span><b>دمنهور، البحيرة</b></div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:16px">محتاج مساعدة؟</h2>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 10px">اسأل في الشات أو كلّمنا على واتساب وهنرد عليك.</p>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openChat()">افتح الشات</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    عيادة علاج طبيعي وتأهيل — دمنهور، محافظة البحيرة<br>
+    صفحة حجز من إنشاء <b>مصطفى عبدالواحد</b>
+  </footer>
+</div>
+
+<button class="fab" onclick="openChat()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg> اسأل عن العيادة</button>
+
+<div class="chat" id="chat">
+  <div class="chat-head">
+    <div class="logo" style="width:34px;height:34px;border-radius:10px;font-size:15px">ع</div>
+    <div><b>استقبال العيادة</b><small>بيرد فورًا</small></div>
+    <button onclick="closeChat()">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chips"></div>
+  <div class="chat-in">
+    <input id="chatInput" type="text" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">إرسال</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- booking ---------------- */
+const DAY_NAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTH_NAMES = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const TIMES = ['10:00 ص','11:00 ص','12:00 م','01:00 م','05:00 م','06:00 م','07:00 م','08:00 م'];
+let state = { day:null, time:null };
+
+function buildDays(){
+  const box = document.getElementById('days');
+  box.innerHTML = '';
+  let d = new Date();
+  let shown = 0;
+  while (shown < 7) {
+    d = new Date(d.getTime() + 86400000);
+    if (d.getDay() === 5) continue; // Friday closed
+    const iso = d.toISOString().slice(0,10);
+    const b = document.createElement('button');
+    b.className = 'day';
+    b.innerHTML = '<b>' + DAY_NAMES[d.getDay()] + '</b><small>' + d.getDate() + ' ' + MONTH_NAMES[d.getMonth()] + '</small>';
+    b.onclick = () => { state.day = iso; state.time = null; paintDays(); paintSlots(); };
+    b.dataset.iso = iso;
+    box.appendChild(b);
+    shown++;
+  }
+  state.day = box.firstChild.dataset.iso;
+  paintDays(); paintSlots();
+}
+function paintDays(){
+  document.querySelectorAll('.day').forEach(el => el.classList.toggle('sel', el.dataset.iso === state.day));
+}
+function paintSlots(){
+  const box = document.getElementById('slots');
+  box.innerHTML = '';
+  TIMES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'slot';
+    // deterministic "taken" slots so the demo looks like a real day
+    const taken = ((state.day ? state.day.charCodeAt(9) : 1) + i) % 5 === 0;
+    if (taken) b.classList.add('gone');
+    b.textContent = t;
+    if (state.time === t) b.classList.add('sel');
+    if (!taken) b.onclick = () => { state.time = t; paintSlots(); };
+    box.appendChild(b);
+  });
+}
+function goStep(n){
+  [1,2,3].forEach(i => {
+    document.getElementById('panel-' + i).style.display = (i === n) ? 'block' : 'none';
+    document.getElementById('st' + i).classList.toggle('on', i <= n);
+  });
+  document.getElementById('book').scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('toStep2').onclick = () => {
+  if (!state.time) { state.time = TIMES[1]; paintSlots(); }
+  goStep(2);
+};
+document.getElementById('submitBooking').onclick = () => {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.replace(/\s|-/g,'');
+  const err = document.getElementById('err-phone');
+  err.style.display = 'none';
+  if (!name) { document.getElementById('name').focus(); return; }
+  if (!/^01[0125][0-9]{8}$/.test(phone)) { err.style.display = 'block'; return; }
+  const service = document.getElementById('service').value;
+  const code = 'DM' + Math.floor(1000 + Math.random() * 9000);
+  const dayLabel = document.querySelector('.day.sel b').textContent + ' ' + document.querySelector('.day.sel small').textContent;
+  document.getElementById('code').textContent = code;
+  document.getElementById('summary').innerHTML =
+    '<div><span>الاسم</span><b>' + escapeHtml(name) + '</b></div>' +
+    '<div><span>الموبايل</span><b dir="ltr">' + escapeHtml(phone) + '</b></div>' +
+    '<div><span>الميعاد</span><b>' + dayLabel + ' — ' + state.time + '</b></div>' +
+    '<div><span>نوع الزيارة</span><b>' + escapeHtml(service) + '</b></div>' +
+    '<div><span>المكان</span><b>دمنهور، البحيرة</b></div>';
+  goStep(3);
+};
+function resetBooking(){
+  state = { day:null, time:null };
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('note').value = '';
+  buildDays(); goStep(1);
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+buildDays();
+
+/* ---------------- chat ---------------- */
+const CHIPS = ['سعر الكشف؟','العنوان فين؟','المواعيد؟','سعر الجلسة؟','عايز أحجز'];
+const BOT = [
+  { k:['سعر الكشف','الكشف بكام','كشف'], a:'سعر الكشف 200 جنيه، والجلسة 150 جنيه. الكشف بيشمل التشخيص وخطة العلاج.' },
+  { k:['العنوان','فين','مكان'], a:'إحنا في دمنهور، محافظة البحيرة. لما تحجز بنبعتلك اللوكيشن على واتساب.' },
+  { k:['المواعيد','مواعيد','وقت','مفتوح'], a:'السبت للخميس من 10 الصبح لـ9 بالليل. الجمعة مغلق.' },
+  { k:['الجلسة','جلسات','جلسة'], a:'الجلسة 150 جنيه، ومدة الجلسة من 30 لـ45 دقيقة حسب الحالة.' },
+  { k:['احجز','حجز','ميعاد'], a:'تقدر تحجز من هنا على طول: اضغط "احجز ميعاد" واختار اليوم والساعة. الحجز بياخد دقيقة.' },
+  { k:['تأمين','التأمين'], a:'بندفع كاش، ومفيش تعامل مع شركات التأمين حاليًا.' }
+];
+function openChat(){ document.getElementById('chat').classList.add('open'); if (!document.getElementById('chatBody').children.length) seedChat(); }
+function closeChat(){ document.getElementById('chat').classList.remove('open'); }
+function seedChat(){
+  addMsg('bot','أهلًا بيك في عيادة علاج طبيعي وتأهيل 👋\nتحب تعرف إيه؟');
+  const box = document.getElementById('chips');
+  CHIPS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = c;
+    b.onclick = () => { addMsg('me', c); reply(c); };
+    box.appendChild(b);
+  });
+}
+function addMsg(who, text){
+  const d = document.createElement('div');
+  d.className = 'msg ' + (who === 'me' ? 'me' : 'bot');
+  d.textContent = text;
+  const body = document.getElementById('chatBody');
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+function reply(text){
+  const hit = BOT.find(r => r.k.some(k => text.includes(k)));
+  setTimeout(() => {
+    addMsg('bot', hit ? hit.a : 'سؤالك وصل، هنرد عليك بالتفصيل. لو مستعجل اضغط "احجز ميعاد" أو كلّمنا على واتساب.');
+  }, 420);
+}
+function sendChat(){
+  const inp = document.getElementById('chatInput');
+  const v = inp.value.trim();
+  if (!v) return;
+  addMsg('me', v);
+  inp.value = '';
+  reply(v);
+}
+</script>
+</body>
+</html>
