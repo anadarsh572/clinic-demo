@@ -225,7 +225,9 @@
       <div class="row"><span>الدكتور</span><b>أشرف كشك</b></div>
       <div class="row"><span>التخصص</span><b>أمراض الفم وجراحة الأسنان</b></div>
       <div class="row"><span>المكان</span><b>سنهور</b></div>
+      <div class="row"><span>العنوان</span><b>عند المزلقان الشرقي، فوق محمصة الطوابين</b></div>
       <div class="row"><span>المواعيد</span><b>12 ظهرًا – 8 مساءً</b></div>
+      <div class="row"><span>الإجازة</span><b>يوم الجمعة</b></div>
       <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" id="waDirect" href="#" target="_blank" rel="noopener">كلّم العيادة على واتساب</a>
     </div></div>
   </section>
@@ -241,8 +243,11 @@ document.getElementById('waDirect').href = 'https://wa.me/' + WA + '?text=' + en
 function buildDays(){
   const box = document.getElementById('days'); box.innerHTML = '';
   let d = new Date();
-  for (let i = 0; i < 7; i++) {
+  let shown = 0;
+  for (let i = 0; shown < 7; i++) {
     const x = new Date(d.getTime() + i*86400000);
+    if (x.getDay() === 5) continue;
+    shown++;
     const b = document.createElement('button'); b.className = 'day';
     b.innerHTML = '<b>' + (i===0?'النهارده':DAY_NAMES[x.getDay()]) + '</b><small>' + x.getDate() + ' ' + MONTH_NAMES[x.getMonth()] + '</small>';
     b.dataset.label = DAY_NAMES[x.getDay()] + ' ' + x.getDate() + ' ' + MONTH_NAMES[x.getMonth()];
