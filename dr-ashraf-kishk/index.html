@@ -189,9 +189,20 @@
     <p class="lede">اختار اليوم والساعة اللي تناسبك، واكتب اسمك، وطلب الحجز يوصل للدكتور على واتساب. العيادة بترد عليك وتأكدلك الميعاد.</p>
     <div class="hero-actions">
       <button class="btn btn-primary" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">احجز ميعاد</button>
-      <a class="btn btn-ghost" href="#info">بيانات العيادة</a>
+      <a class="btn btn-ghost" href="#services">الخدمات</a>
     </div>
   </div>
+  <section id="services">
+    <h2>الخدمات</h2>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 4c-3 0-4 3-3 6s2 4 2 8c0 2 2 3 3 0s1-3 2-3 1 0 2 3 3 2 3 0c0-4 1-5 2-8s0-6-3-6c-2 0-3 1-5 1S9 4 7 4z"/></svg></div><b>حشو</b></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div><b>تبييض</b></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></div><b>خلع</b></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><path d="M14 4h6v6"/></svg></div><b>جراحة</b></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10h18"/><path d="M3 14h18"/><rect x="5" y="8" width="3" height="8"/><rect x="10.5" y="8" width="3" height="8"/><rect x="16" y="8" width="3" height="8"/></svg></div><b>تقويم</b></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div><b>وكل خدمات الأسنان</b></div>
+    </div>
+  </section>
   <section id="book">
     <h2>احجز ميعادك</h2>
     <div class="book">
@@ -209,7 +220,7 @@
         <div class="field"><label for="phone">رقم الموبايل</label><input id="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
           <div class="err" id="err-phone">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).</div></div>
         <div class="field"><label for="service">نوع الزيارة</label>
-          <select id="service"><option value="كشف">كشف</option><option value="متابعة">متابعة</option><option value="استشارة">استشارة</option><option value="حالة تانية">حالة تانية (اكتبها في الملاحظة)</option></select></div>
+          <select id="service"><option value="كشف">كشف</option><option value="حشو">حشو</option><option value="تبييض">تبييض</option><option value="خلع">خلع</option><option value="جراحة">جراحة</option><option value="تقويم">تقويم</option><option value="متابعة">متابعة</option><option value="حالة تانية">حالة تانية (اكتبها في الملاحظة)</option></select></div>
         <div class="field"><label for="note">ملاحظة (اختياري)</label><input id="note" type="text" placeholder="مثال: ألم في ضرس"></div>
         <div style="display:flex;gap:8px;margin-top:14px">
           <button class="btn btn-ghost" style="flex:0 0 auto" onclick="goStep(1)">رجوع</button>
