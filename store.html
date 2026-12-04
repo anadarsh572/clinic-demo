@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر تجريبي | نسخة معاينة ببيانات وهمية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f7fb;color:#1f2937}
+.demo{background:#b45309;color:#fff;text-align:center;padding:8px 12px;font-size:14px;position:sticky;top:0;z-index:20}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:34px;z-index:10}
+h1{font-size:20px;margin:0;color:#1d4ed8}
+.cartbtn{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}
+.bar input,.bar select{padding:10px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 16px 24px}
+.card{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 3px #0001;display:flex;flex-direction:column;gap:6px}
+.img{height:110px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.card h3{font-size:15px;margin:0}.price{font-weight:bold;color:#047857}.old{color:#9ca3af;text-decoration:line-through;font-size:13px;margin-inline-start:6px}
+.card button{background:#eef2ff;color:#1d4ed8;border:0;border-radius:10px;padding:9px;font-size:14px;cursor:pointer}
+.panel{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:30}
+.panel.on{display:flex}.sheet{background:#fff;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9}
+.row button{border:1px solid #d1d5db;background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer}
+.sheet input,.sheet select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #d1d5db;border-radius:10px;font-size:15px}
+.main{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12px;width:100%;font-size:16px;cursor:pointer;margin-top:6px}
+.ghost{background:#fff;color:#374151;border:1px solid #d1d5db;border-radius:12px;padding:10px;width:100%;margin-top:6px;cursor:pointer}
+.ok{text-align:center;padding:20px 0}.ok .t{font-size:46px}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:16px}
+</style>
+</head>
+<body>
+<div class="demo">نسخة تجريبية للمعاينة: المنتجات والأسعار والطلبات كلها بيانات وهمية. لا يوجد دفع حقيقي ولا شحن.</div>
+<header><h1>🛍️ متجر الأمل (تجريبي)</h1><button class="cartbtn" onclick="openCart()">🛒 السلة (<span id="cnt">0</span>)</button></header>
+<div class="bar">
+<input id="q" placeholder="ابحث عن منتج..." oninput="render()">
+<select id="cat" onchange="render()"><option value="">كل الأقسام</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<footer>هذه الصفحة معاينة لنظام متجر إلكتروني. الدفع عند الاستلام وبوابات الدفع والشحن غير مفعلة هنا.</footer>
+
+<div class="panel" id="cartP" onclick="if(event.target===this)closeAll()"><div class="sheet" id="cartS"></div></div>
+
+<script>
+const P=[
+{n:"سماعة بلوتوث",c:"إلكترونيات",p:450,o:600,e:"🎧",b:"#dbeafe"},
+{n:"شاحن سريع 25 وات",c:"إلكترونيات",p:220,o:280,e:"🔌",b:"#e0e7ff"},
+{n:"باور بانك 10000",c:"إلكترونيات",p:520,o:0,e:"🔋",b:"#dcfce7"},
+{n:"ساعة ذكية",c:"إلكترونيات",p:1250,o:1500,e:"⌚",b:"#fef3c7"},
+{n:"تيشيرت قطن",c:"ملابس",p:180,o:0,e:"👕",b:"#fee2e2"},
+{n:"بنطلون جينز",c:"ملابس",p:420,o:500,e:"👖",b:"#dbeafe"},
+{n:"حذاء رياضي",c:"ملابس",p:780,o:950,e:"👟",b:"#ede9fe"},
+{n:"شنطة ظهر",c:"إكسسوارات",p:350,o:0,e:"🎒",b:"#fce7f3"},
+{n:"نظارة شمس",c:"إكسسوارات",p:260,o:320,e:"🕶️",b:"#fef9c3"},
+{n:"كوب حراري",c:"المنزل",p:140,o:0,e:"☕",b:"#ffedd5"},
+{n:"مصباح مكتب LED",c:"المنزل",p:230,o:290,e:"💡",b:"#fef3c7"},
+{n:"طقم أطباق 12 قطعة",c:"المنزل",p:610,o:0,e:"🍽️",b:"#ccfbf1"}];
+let cart={};
+const fmt=n=>n.toLocaleString("ar-EG")+" ج.م";
+const cats=[...new Set(P.map(x=>x.c))];
+cat.innerHTML+=cats.map(c=>`<option>${c}</option>`).join("");
+function render(){
+ const t=q.value.trim(),c=cat.value;
+ grid.innerHTML=P.map((x,i)=>({x,i})).filter(({x})=>(!c||x.c===c)&&(!t||x.n.includes(t))).map(({x,i})=>
+ `<div class="card"><div class="img" style="background:${x.b}">${x.e}</div><h3>${x.n}</h3><div><span class="price">${fmt(x.p)}</span>${x.o?`<span class="old">${fmt(x.o)}</span>`:""}</div><button onclick="add(${i})">أضف للسلة</button></div>`).join("")||"<p style='padding:16px'>لا توجد نتائج.</p>";
+}
+function add(i){cart[i]=(cart[i]||0)+1;upd()}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];upd();openCart()}
+function upd(){cnt.textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function total(){return Object.entries(cart).reduce((s,[i,q])=>s+P[i].p*q,0)}
+function closeAll(){cartP.classList.remove("on")}
+function openCart(){
+ const ks=Object.keys(cart);
+ let h="<h2>🛒 سلة المشتريات</h2>";
+ if(!ks.length){h+="<p>السلة فاضية.</p><button class='ghost' onclick='closeAll()'>متابعة التسوق</button>"}
+ else{
+  h+=ks.map(i=>`<div class="row"><div>${P[i].n}<br><small>${fmt(P[i].p)}</small></div><div><button onclick="chg(${i},-1)">−</button> ${cart[i]} <button onclick="chg(${i},1)">+</button></div></div>`).join("");
+  const sh=total()>=1000?0:50;
+  h+=`<div class="row"><span>المجموع</span><b>${fmt(total())}</b></div><div class="row"><span>الشحن (وهمي)</span><b>${sh?fmt(sh):"مجاني"}</b></div><div class="row"><span>الإجمالي</span><b>${fmt(total()+sh)}</b></div>
+  <button class="main" onclick="checkout()">إتمام الطلب (تجريبي)</button><button class="ghost" onclick="closeAll()">متابعة التسوق</button>`;
+ }
+ cartS.innerHTML=h;cartP.classList.add("on");
+}
+function checkout(){
+ cartS.innerHTML=`<h2>بيانات الطلب</h2><p style="color:#b45309;font-size:14px">تجريبي: لا تكتب بياناتك الحقيقية. الصفحة لا ترسل ولا تحفظ أي شيء.</p>
+ <label>الاسم</label><input id="nm" placeholder="اسم تجريبي">
+ <label>الموبايل</label><input id="ph" placeholder="رقم تجريبي">
+ <label>المحافظة</label><select><option>البحيرة</option><option>القاهرة</option><option>الإسكندرية</option><option>الدقهلية</option></select>
+ <label>طريقة الدفع</label><select><option>الدفع عند الاستلام</option><option>بطاقة / محفظة (غير مفعّل في النسخة التجريبية)</option></select>
+ <button class="main" onclick="done()">تأكيد الطلب التجريبي</button><button class="ghost" onclick="openCart()">رجوع</button>`;
+}
+function done(){
+ const no="DEMO-"+(1000+Math.floor(Math.random()*9000));cart={};upd();
+ cartS.innerHTML=`<div class="ok"><div class="t">✅</div><h2>تم استلام طلب تجريبي</h2><p>رقم الطلب: <b>${no}</b></p><p style="color:#6b7280;font-size:14px">هذا طلب وهمي لعرض الفكرة فقط. لم يتم حفظ أي بيانات ولا يوجد دفع أو شحن.</p><button class="main" onclick="closeAll()">رجوع للمتجر</button></div>`;
+}
+render();
+</script>
+</body>
+</html>
